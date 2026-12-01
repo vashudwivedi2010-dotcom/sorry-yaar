@@ -6,19 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>A Little Letter 🎀</title>
-#musicButton {
-    display: block;
-    margin: 20px auto;
-    width: 45px;
-    height: 45px;
-    border: none;
-    border-radius: 50%;
-    background: #f4b6c8;
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-    }
+
 <style>
 * {
     margin: 0;
@@ -232,6 +220,27 @@ body {
     50% { opacity: 0; }
 }
 
+/* Close Letter Button */
+
+#closeLetterButton {
+    display: none;
+    margin: 22px auto 0;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #f4b6c8;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #b9869e30;
+    animation: appear 0.7s ease;
+}
+
+#closeLetterButton:active {
+    transform: scale(0.96);
+}
+
 </style>
 </head>
 
@@ -287,6 +296,11 @@ body {
         <span id="typedText"></span><span class="cursor">|</span>
     </div>
 
+    <button id="closeLetterButton"
+            onclick="closeLetter()">
+        Close the letter ♡
+    </button>
+
 </div>
 
 <script>
@@ -311,11 +325,20 @@ I genuinely didn't mean to make you feel that way. ❤️`;
 
 let opened = false;
 let typingStarted = false;
+let typingComplete = false;
+
+const envelope = document.getElementById("envelope");
+const hint = document.getElementById("hint");
+const letter = document.getElementById("letter");
+const typedText = document.getElementById("typedText");
+const closeButton = document.getElementById("closeLetterButton");
 
 const music = document.getElementById("bgMusic");
 const musicButton = document.getElementById("musicButton");
 
 music.volume = 0.20;
+
+/* Music Play / Pause */
 
 function toggleMusic() {
 
@@ -336,20 +359,19 @@ function toggleMusic() {
     }
 }
 
+/* Music Button Reset */
+
 music.addEventListener("ended", () => {
     musicButton.textContent = "▶";
 });
+
+/* Open Letter */
 
 function openLetter() {
 
     if (opened) return;
 
     opened = true;
-
-    const envelope = document.getElementById("envelope");
-    const hint = document.getElementById("hint");
-    const letter = document.getElementById("letter");
-    const typedText = document.getElementById("typedText");
 
     envelope.classList.add("open");
     hint.textContent = "A little message for you ♡";
@@ -358,7 +380,15 @@ function openLetter() {
 
         letter.classList.add("show");
 
-        if (typingStarted) return;
+        if (typingStarted) {
+
+            if (typingComplete) {
+                closeButton.style.display = "block";
+            }
+
+            return;
+        }
+
         typingStarted = true;
 
         let i = 0;
@@ -376,12 +406,33 @@ function openLetter() {
 
                 document.querySelector(".cursor").style.display = "none";
 
+                typingComplete = true;
+
+                closeButton.style.display = "block";
+
             }
         }
 
         typeWriter();
 
     }, 900);
+}
+
+/* Close Letter */
+
+function closeLetter() {
+
+    if (!typingComplete || !opened) return;
+
+    opened = false;
+
+    closeButton.style.display = "none";
+
+    letter.classList.remove("show");
+
+    envelope.classList.remove("open");
+
+    hint.textContent = "Tap the envelope to open it 🌷";
 }
 
 </script>
