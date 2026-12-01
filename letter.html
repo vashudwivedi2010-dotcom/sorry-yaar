@@ -81,8 +81,6 @@ body {
     z-index: 2;
 }
 
-/* Envelope flap */
-
 .flap {
     position: absolute;
     inset: 0;
@@ -92,8 +90,6 @@ body {
     transition: transform 0.9s ease;
     z-index: 5;
 }
-
-/* Pink bow */
 
 .bow {
     position: absolute;
@@ -122,6 +118,63 @@ body {
     font-size: 15px;
 }
 
+/* Music Player */
+
+.music-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fffafc;
+    border: 1px solid #efdce5;
+    border-radius: 18px;
+    padding: 13px;
+    margin: 30px auto 0;
+    max-width: 340px;
+    box-shadow: 0 5px 15px #b9869e20;
+}
+
+.music-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f2dce6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.music-info {
+    flex: 1;
+    text-align: left;
+}
+
+.music-info h3 {
+    color: #704357;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.music-info p {
+    color: #a17b8e;
+    font-size: 11px;
+}
+
+.music-button {
+    border: none;
+    background: #d99cb7;
+    color: white;
+    border-radius: 50%;
+    width: 43px;
+    height: 43px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.music-button:active {
+    transform: scale(0.92);
+}
+
 /* Letter */
 
 .letter {
@@ -130,7 +183,7 @@ body {
     color: #59464c;
     text-align: left;
     padding: 28px 23px;
-    margin-top: 35px;
+    margin-top: 30px;
     border: 1px solid #f0e5dc;
     border-radius: 5px;
     box-shadow: 0 8px 25px #b9869e30;
@@ -138,6 +191,7 @@ body {
     font-size: 15px;
     white-space: pre-wrap;
     min-height: 180px;
+    overflow-wrap: anywhere;
 }
 
 .letter.show {
@@ -192,6 +246,31 @@ body {
         Tap the envelope to open it 🌷
     </p>
 
+    <!-- Music Player -->
+
+    <div class="music-player">
+
+        <div class="music-icon">🎵</div>
+
+        <div class="music-info">
+            <h3>A little melody ♡</h3>
+            <p>Until I Found You · Instrumental</p>
+        </div>
+
+        <button class="music-button"
+                id="musicButton"
+                onclick="toggleMusic()">
+            ▶
+        </button>
+
+    </div>
+
+    <audio id="bgMusic" loop preload="none">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Letter -->
+
     <div class="letter" id="letter">
         <span id="typedText"></span><span class="cursor">|</span>
     </div>
@@ -219,6 +298,35 @@ I know I'm almost a month late, but I didn't want to leave things like this with
 I genuinely didn't mean to make you feel that way. ❤️`;
 
 let opened = false;
+let typingStarted = false;
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 0.20;
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            musicButton.textContent = "Ⅱ";
+        }).catch(() => {
+            musicButton.textContent = "▶";
+            alert("Music couldn't play. Please check your audio file.");
+        });
+
+    } else {
+
+        music.pause();
+        musicButton.textContent = "▶";
+
+    }
+}
+
+music.addEventListener("ended", () => {
+    musicButton.textContent = "▶";
+});
 
 function openLetter() {
 
@@ -238,6 +346,9 @@ function openLetter() {
 
         letter.classList.add("show");
 
+        if (typingStarted) return;
+        typingStarted = true;
+
         let i = 0;
 
         function typeWriter() {
@@ -250,7 +361,9 @@ function openLetter() {
                 setTimeout(typeWriter, 35);
 
             } else {
+
                 document.querySelector(".cursor").style.display = "none";
+
             }
         }
 
