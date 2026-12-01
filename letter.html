@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Letter 🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8eaf0;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.heading {
+    color: #704357;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #946d81;
+    font-size: 15px;
+    margin-bottom: 45px;
+}
+
+/* Envelope */
+
+.envelope-area {
+    position: relative;
+    width: 280px;
+    height: 185px;
+    margin: 0 auto;
+    cursor: pointer;
+    perspective: 900px;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    background: #fffdfb;
+    border: 1px solid #eadce1;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #b9869e40;
+    overflow: hidden;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f5e9ed;
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    z-index: 3;
+}
+
+.envelope:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f0e3e8;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 2;
+}
+
+/* Envelope flap */
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #fffafc;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 5;
+}
+
+/* Pink bow */
+
+.bow {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 7;
+    font-size: 47px;
+    filter: drop-shadow(0 3px 3px #bd849955);
+    transition: opacity 0.4s, transform 0.5s;
+}
+
+.envelope-area.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-area.open .bow {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+.hint {
+    margin-top: 28px;
+    color: #946d81;
+    font-size: 15px;
+}
+
+/* Letter */
+
+.letter {
+    display: none;
+    background: #fffdf7;
+    color: #59464c;
+    text-align: left;
+    padding: 28px 23px;
+    margin-top: 35px;
+    border: 1px solid #f0e5dc;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px #b9869e30;
+    line-height: 1.85;
+    font-size: 15px;
+    white-space: pre-wrap;
+    min-height: 180px;
+}
+
+.letter.show {
+    display: block;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cursor {
+    display: inline-block;
+    color: #cb85a5;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="heading">A little letter for you... 💌</h1>
+
+    <p class="subtitle">
+        Some words I've been meaning to say ♡
+    </p>
+
+    <div class="envelope-area" id="envelope"
+         onclick="openLetter()">
+
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="bow">🎀</div>
+
+    </div>
+
+    <p class="hint" id="hint">
+        Tap the envelope to open it 🌷
+    </p>
+
+    <div class="letter" id="letter">
+        <span id="typedText"></span><span class="cursor">|</span>
+    </div>
+
+</div>
+
+<script>
+
+const message = `So, 3rd Nov, 11:01 PM... 👀
+
+You messaged me, and of course, I didn't reply because I was sleeping. 🙃
+
+And the next morning, I left you on seen and didn't reply that day either. 😶
+
+I know how that might have looked, but trust me, I wasn't intentionally ignoring you or avoiding you. I just wasn't feeling well at that time. 😭
+
+I even messaged you the other day, but you haven't seen that message yet.
+
+And if my actions made you feel ignored, avoided or even a little hurt, I'm genuinely sorry. 🥺
+
+Also, I'm really sorry that it took me this long to realise and say all this.
+
+I know I'm almost a month late, but I didn't want to leave things like this without explaining myself.
+
+I genuinely didn't mean to make you feel that way. ❤️`;
+
+let opened = false;
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    const envelope = document.getElementById("envelope");
+    const hint = document.getElementById("hint");
+    const letter = document.getElementById("letter");
+    const typedText = document.getElementById("typedText");
+
+    envelope.classList.add("open");
+    hint.textContent = "A little message for you ♡";
+
+    setTimeout(() => {
+
+        letter.classList.add("show");
+
+        let i = 0;
+
+        function typeWriter() {
+
+            if (i < message.length) {
+
+                typedText.textContent += message.charAt(i);
+                i++;
+
+                setTimeout(typeWriter, 35);
+
+            } else {
+                document.querySelector(".cursor").style.display = "none";
+            }
+        }
+
+        typeWriter();
+
+    }, 900);
+}
+
+</script>
+
+</body>
+</html>
